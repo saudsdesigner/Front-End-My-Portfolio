@@ -1,214 +1,330 @@
-
-<html>
-    <link rel="stylesheet" href="style.css">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-    <title>saud</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سعود ديزاينر | ملف أعمالي</title>
+  <meta name="description" content="سعود ديزاينر: مصمم جرافيك وواجهات ومطوّر ويب بخبرة 4 سنوات. أعمال مختارة وطريقة سهلة للتواصل.">
+  <meta name="theme-color" content="#d0222a">
+  <link rel="icon" href="saud2.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&family=Readex+Pro:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* يحدد السمة قبل الرسم لتجنب وميض الألوان */
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = saved === "dark";   // الفاتح هو الأساس
+      document.documentElement.classList.add("js");
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
 </head>
-<body> 
-<nav id="red-mode">
-    <ul class="container">
-        <li class="img-container"><img id="logo" src="saud2.png"></li>
-        <div class="nav-list">
-         <li><a href="index.html">Portfolio</a></li>
-         <li><a href="index2.html">Contact</a></li>
-         <li><a href="index3.html">About</a></li>
-         <li><a href="index4.html">Services</a></li>
-         <li><a id="home" href="index5.html">Home</a></li>
-         <div class="toggle-container" id="modeToggle">
-    <span class="icon sun">☀️</span>
-    <div class="toggle-circle"></div>
-    <span class="icon moon">🌙</span>
-  </div>
-         </div>
-        </div>
+<body>
+  <!-- شعارات الأدوات: تُعرّف مرة واحدة، وتُستعمل بـ <use href="#logo-ps"> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo-ps" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#001e36"/><text x="24" y="32.5" text-anchor="middle" font-family="Alexandria, sans-serif" font-size="23" font-weight="800" fill="#31a8ff">Ps</text></symbol>
+    <symbol id="logo-ai" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#330000"/><text x="24" y="32.5" text-anchor="middle" font-family="Alexandria, sans-serif" font-size="23" font-weight="800" fill="#ff9a00">Ai</text></symbol>
+    <symbol id="logo-id" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#49021f"/><text x="24" y="32.5" text-anchor="middle" font-family="Alexandria, sans-serif" font-size="23" font-weight="800" fill="#ff3366">Id</text></symbol>
+    <symbol id="logo-fg" viewBox="0 0 48 48"><path d="M24 6h-6a6 6 0 0 0 0 12h6z" fill="#f24e1e"/><path d="M24 6h6a6 6 0 0 1 0 12h-6z" fill="#ff7262"/><path d="M24 18h-6a6 6 0 0 0 0 12h6z" fill="#a259ff"/><circle cx="30" cy="24" r="6" fill="#1abcfe"/><path d="M24 30h-6a6 6 0 1 0 6 6z" fill="#0acf83"/></symbol>
+    <symbol id="logo-html" viewBox="0 0 48 48"><path d="M5 2h38l-3.5 39L24 46 8.500 41z" fill="#e34f26"/><text x="24" y="33" text-anchor="middle" font-family="Alexandria, sans-serif" font-size="24" font-weight="800" fill="#fff">5</text></symbol>
+    <symbol id="logo-css" viewBox="0 0 48 48"><path d="M5 2h38l-3.5 39L24 46 8.500 41z" fill="#1572b6"/><text x="24" y="33" text-anchor="middle" font-family="Alexandria, sans-serif" font-size="24" font-weight="800" fill="#fff">3</text></symbol>
+    <symbol id="logo-js" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#f7df1e"/><text x="43" y="41" text-anchor="end" font-family="Alexandria, sans-serif" font-size="22" font-weight="800" fill="#222">JS</text></symbol>
+  </svg>
+
+
+<a class="skip" href="#works">تخطَّ إلى الأعمال</a>
+
+<!-- الشريط العلوي -->
+<header class="nav" id="top">
+  <a class="nav__brand" href="#top" aria-label="سعود ديزاينر، أعلى الصفحة">
+    <img src="saud2.png" alt="شعار سعود ديزاينر" width="28" height="64">
+  </a>
+  <nav class="nav__links" aria-label="التنقل الرئيسي">
+    <a href="#works">الأعمال</a>
+    <a href="#about">من أنا</a>
+    <a href="#why">لماذا سعود</a>
+    <a href="#contact">تواصل</a>
+  </nav>
+  <button class="theme" id="modeToggle" type="button" aria-label="تبديل الوضع الليلي" aria-pressed="false">
+    <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+</header>
+
+<main>
+
+  <!-- الواجهة -->
+  <section class="hero" aria-labelledby="hero-title" id="hero">
+    <p class="badge"><span class="badge__dot" aria-hidden="true"></span>متاح للعمل الحر والتوظيف</p>
+    <ul class="stickers" aria-hidden="true" dir="ltr"><li><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-ps"/></svg></li><li><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-ai"/></svg></li><li><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-fg"/></svg></li><li><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-html"/></svg></li><li><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-id"/></svg></li><li><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-js"/></svg></li></ul>
+    <div class="hero__name">
+    <h1 id="hero-title" aria-label="سعود ديزاينر">
+      <span class="line"><span>سعود</span></span>
+      <span class="line"><span>ديزاينر</span></span>
+    </h1>
+      <span class="pointer" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l15 7.5-6.5 1.8-2.3 6.4z"/></svg><b>سعود</b></span>
+    </div>
+    <p class="hero__lead">أصمّم الهوية والواجهة، وأبنيها بالكود.</p>
+    <ul class="roles" lang="en" dir="ltr">
+      <li>Front-End</li>
+      <li>UI/UX</li>
+      <li>Graphic Design</li>
     </ul>
-</nav>
-<article>
-  <header class="hero">
-      <span class="tag">SaudS designer</span>
+    <div class="hero__actions">
+      <a class="btn btn--light" href="#works">شاهد الأعمال</a>
+      <a class="btn btn--ghost" href="#contact">تواصل معي</a>
+    </div>
 
-            <h1 class="hero-title">ملف اعمالي</h1>
+    <!-- حلقة الأعمال: يملؤها JavaScript تلقائياً من قسم الأعمال -->
+    <div class="ring" aria-hidden="true"><div class="ring__spin"></div></div>
+    <button class="ring__pause" type="button" aria-pressed="false">إيقاف الحركة</button>
+  </section>
 
-            <p>
-            Front-End Designer | UI / UX Designer | Graphic Designer | Web Developer
-            </p>
-        </div>
-  </header>
-  <div class="about-me">
-    <h1 class="about1">About Me</h1>
-  <h2 class="about2">سعود ديزاينر خبرة 3 سنوات في مجال التصميم الجرافيكي اطمح ان اضع بصمة مميزة للمشاريع التي اصممها وتعطي المجتمع قيمة وفائدة للسنوات القادمة</h2>
-  <div class="line"></div>
+  <!-- الأعمال: لإضافة عمل جديد انسخ بطاقة كاملة وغيّر محتواها -->
+  <section class="section" id="works" aria-labelledby="works-title">
+    <h2 class="section__title" id="works-title">الأعمال</h2>
+
+    <div class="filters" role="group" aria-label="تصفية الأعمال">
+      <button type="button" data-filter="all" aria-pressed="true">الكل <small>13</small></button>
+      <button type="button" data-filter="graphic" aria-pressed="false">جرافيك <small>6</small></button>
+      <button type="button" data-filter="ui" aria-pressed="false">واجهات <small>3</small></button>
+      <button type="button" data-filter="brand" aria-pressed="false">شعارات <small>2</small></button>
+      <button type="button" data-filter="games" aria-pressed="false">ألعاب <small>2</small></button>
+    </div>
+
+    <div class="works">
+      <a class="work work--big" data-cat="ui" style="--tint: #2b51ee" href="https://www.behance.net/gallery/241259171/_" target="_blank" rel="noopener">
+        <span class="work__media"><img src="Group 303.png" alt="" width="3232" height="2528" loading="lazy"></span>
+        <span class="work__info">
+          <span class="work__meta"><span>UI / UX · محفظة تقسيط</span><span>2025</span></span>
+          <b>مشروع توالي</b>
+          <span class="work__desc">«توالي» محفظة تقسيط، ومعناها التتابع والتعاقب. تقسّط لك المبلغ على دفعات مثل تابي وتمارا، مع مزايا جوهرية جديدة.</span>
+          <span class="work__foot"><span class="work__cta">معاينة المشروع</span><span class="work__tools" dir="ltr"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Photoshop"><use href="#logo-ps"/></svg><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Illustrator"><use href="#logo-ai"/></svg><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Figma"><use href="#logo-fg"/></svg></span></span>
+        </span>
+      </a>
+      <a class="work work--big" data-cat="graphic" style="--tint: #c91a40" href="https://www.behance.net/gallery/254284383/_" target="_blank" rel="noopener">
+        <span class="work__media"><img src="دليل مشروع التخرج.jpg" alt="" width="1754" height="1240" loading="lazy"></span>
+        <span class="work__info">
+          <span class="work__meta"><span>تصميم جرافيكي · مشروع التخرج</span><span>2026</span></span>
+          <b>دليل مشروع التخرج</b>
+          <span class="work__desc">تصميم خرائط بطابع عصري، يستخدمها أي شخص في مشاريعه، أو في شرح المحاضرات، أو كلوحة تذكارية.</span>
+          <span class="work__foot"><span class="work__cta">معاينة المشروع</span><span class="work__tools" dir="ltr"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Photoshop"><use href="#logo-ps"/></svg><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Illustrator"><use href="#logo-ai"/></svg></span></span>
+        </span>
+      </a>
+      <a class="work" data-cat="graphic" style="--tint: #0e7e59" href="https://www.behance.net/gallery/239375393/20-" target="_blank" rel="noopener">
+        <span class="work__media"><img src="images/works/239375393.webp" alt="" width="808" height="632" loading="lazy"></span>
+        <span class="work__info">
+          <span class="work__meta"><span>تصميم جرافيكي · بوسترات</span><span>2025</span></span>
+          <b>20 تصميماً لليوم الوطني</b>
+          <span class="work__desc">مجموعة من عشرين تصميماً بمناسبة اليوم الوطني السعودي.</span>
+          <span class="work__foot"><span class="work__cta">معاينة المشروع</span><span class="work__tools" dir="ltr"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Photoshop"><use href="#logo-ps"/></svg><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Illustrator"><use href="#logo-ai"/></svg></span></span>
+        </span>
+      </a>
+      <a class="work" data-cat="graphic" style="--tint: #3b5767" href="https://www.behance.net/gallery/254470055/_" target="_blank" rel="noopener">
+        <span class="work__media"><img src="images/works/254470055.webp" alt="" width="808" height="632" loading="lazy"></span>
+        <span class="work__info">
+          <span class="work__meta"><span>تصميم جرافيكي · بوسترات</span><span>2026</span></span>
+          <b>تأثير العرض المزدوج</b>
+          <span class="work__desc">تصاميم تدمج صورتين في لقطة واحدة.</span>
+          <span class="work__foot"><span class="work__cta">معاينة المشروع</span><span class="work__tools" dir="ltr"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Photoshop"><use href="#logo-ps"/></svg><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Illustrator"><use href="#logo-ai"/></svg><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="InDesign"><use href="#logo-id"/></svg></span></span>
+        </span>
+      </a>
+      <a class="work" data-cat="brand" style="--tint: #dc0923" href="https://www.behance.net/gallery/239358357/Saud-designer-Logo" target="_blank" rel="noopener">
+        <span class="work__media"><img src="images/works/239358357.webp" alt="" width="808" height="632" loading="lazy"></span>
+        <span class="work__info">
+          <span class="work__meta"><span>هوية بصرية · شعارات</span><span>2025</span></span>
+          <b>شعار سعود ديزاينر</b>
+          <span class="work__desc">تصميم شعاري الشخصي، أيقونة الهوية التي تراها في هذا الموقع.</span>
+          <span class="work__foot"><span class="work__cta">معاينة المشروع</span><span class="work__tools" dir="ltr"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Illustrator"><use href="#logo-ai"/></svg></span></span>
+        </span>
+      </a>
+      <a class="work" data-cat="brand" style="--tint: #17404d" href="https://www.behance.net/gallery/239365677/-XE" target="_blank" rel="noopener">
+        <span class="work__media"><img src="images/works/239365677.webp" alt="" width="808" height="632" loading="lazy"></span>
+        <span class="work__info">
+          <span class="work__meta"><span>هوية بصرية · شعارات</span><span>2025</span></span>
+          <b>شعار مطعم زينون XE</b>
+          <span class="work__desc">تصميم شعار لمطعم صيني.</span>
+          <span class="work__foot"><span class="work__cta">معاينة المشروع</span><span class="work__tools" dir="ltr"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Illustrator"><use href="#logo-ai"/></svg></span></span>
+        </span>
+      </a>
+      <a class="work" data-cat="graphic" style="--tint: #b07257" href="https://www.behance.net/gallery/239374409/_" target="_blank" rel="noopener">
+        <span class="work__media"><img src="images/works/239374409.webp" alt="" width="808" height="632" loading="lazy"></span>
+        <span class="work__info">
+          <span class="work__meta"><span>إنفوجرافيك</span><span>2025</span></span>
+          <b>أربعة تصاميم إنفوجرافيك</b>
+          <span class="work__desc">أربعة تصاميم تقدّم المعلومة بشكل بصري.</span>
+          <span class="work__foot"><span class="work__cta">معاينة المشروع</span><span class="work__tools" dir="ltr"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Photoshop"><use href="#logo-ps"/></svg><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Illustrator"><use href="#logo-ai"/></svg><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="InDesign"><use href="#logo-id"/></svg></span></span>
+        </span>
+      </a>
+      <a class="work" data-cat="ui" style="--tint: #2f4aa0" href="https://www.behance.net/gallery/237769951/-22" target="_blank" rel="noopener">
+        <span class="work__media"><img src="images/works/237769951.webp" alt="" width="808" height="632" loading="lazy"></span>
+        <span class="work__info">
+          <span class="work__meta"><span>UI / UX · داشبورد</span><span>2025</span></span>
+          <b>داشبورد إمداد المعرفة</b>
+          <span class="work__desc">داشبورد احترافي لمركز إمداد المعرفة للتدريب، دفعة 22.</span>
+          <span class="work__foot"><span class="work__cta">معاينة المشروع</span><span class="work__tools" dir="ltr"></span></span>
+        </span>
+      </a>
+      <a class="work" data-cat="graphic" style="--tint: #c92039" href="https://www.behance.net/gallery/241391051/_" target="_blank" rel="noopener">
+        <span class="work__media"><img src="images/works/241391051.webp" alt="" width="808" height="632" loading="lazy"></span>
+        <span class="work__info">
+          <span class="work__meta"><span>تصميم جرافيكي · إنفوجرافيك</span><span>2026</span></span>
+          <b>إنجازات ولي العهد</b>
+          <span class="work__desc">تصميم عن أهم إنجازات ولي العهد.</span>
+          <span class="work__foot"><span class="work__cta">معاينة المشروع</span><span class="work__tools" dir="ltr"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Photoshop"><use href="#logo-ps"/></svg><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Illustrator"><use href="#logo-ai"/></svg><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="InDesign"><use href="#logo-id"/></svg></span></span>
+        </span>
+      </a>
+      <a class="work" data-cat="graphic" style="--tint: #3346a8" href="https://www.behance.net/gallery/201641559/_" target="_blank" rel="noopener">
+        <span class="work__media"><img src="images/works/201641559.webp" alt="" width="808" height="632" loading="lazy"></span>
+        <span class="work__info">
+          <span class="work__meta"><span>تصميم جرافيكي · رسم</span><span>2024</span></span>
+          <b>تصاميم العيد وشركة عقار</b>
+          <span class="work__desc">تصاميم للعيد، وتصميم لشركة عقارات المدينة (اسم افتراضي).</span>
+          <span class="work__foot"><span class="work__cta">معاينة المشروع</span><span class="work__tools" dir="ltr"></span></span>
+        </span>
+      </a>
+      <a class="work" data-cat="games" style="--tint: #895a43" href="https://www.behance.net/gallery/239373985/-Resident-Evil-4" target="_blank" rel="noopener">
+        <span class="work__media"><img src="images/works/239373985.webp" alt="" width="808" height="632" loading="lazy"></span>
+        <span class="work__info">
+          <span class="work__meta"><span>تصميم ألعاب · غلاف</span><span>2025</span></span>
+          <b>غلاف Resident Evil 4</b>
+          <span class="work__desc">غلاف غير رسمي للعبة Resident Evil 4.</span>
+          <span class="work__foot"><span class="work__cta">معاينة المشروع</span><span class="work__tools" dir="ltr"></span></span>
+        </span>
+      </a>
+      <a class="work" data-cat="games" style="--tint: #1082b0" href="https://www.behance.net/gallery/254625357/resident-evil-2-remake-" target="_blank" rel="noopener">
+        <span class="work__media"><img src="images/works/254625357.webp" alt="" width="808" height="632" loading="lazy"></span>
+        <span class="work__info">
+          <span class="work__meta"><span>تصميم ألعاب · بوسترات</span><span>2026</span></span>
+          <b>Resident Evil 2 Remake</b>
+          <span class="work__desc">تصميم تعريف بشخصيات اللعبة.</span>
+          <span class="work__foot"><span class="work__cta">معاينة المشروع</span><span class="work__tools" dir="ltr"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Photoshop"><use href="#logo-ps"/></svg><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Illustrator"><use href="#logo-ai"/></svg><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="InDesign"><use href="#logo-id"/></svg></span></span>
+        </span>
+      </a>
+      <a class="work" data-cat="ui" style="--tint: #a87b00" href="https://www.behance.net/gallery/239374735/_" target="_blank" rel="noopener">
+        <span class="work__media"><img src="images/works/239374735.png" alt="" width="808" height="632" loading="lazy"></span>
+        <span class="work__info">
+          <span class="work__meta"><span>UI / UX · تطبيقات</span><span>2025</span></span>
+          <b>تحسين واجهة تطبيق برق</b>
+          <span class="work__desc">تحسين على صفحة واحدة في واجهة تطبيق برق، عمل افتراضي.</span>
+          <span class="work__foot"><span class="work__cta">معاينة المشروع</span><span class="work__tools" dir="ltr"></span></span>
+        </span>
+      </a>
+    </div>
+
+    <p class="works__all"><a class="btn btn--red" href="https://www.behance.net/167961d8" target="_blank" rel="noopener">كل الأعمال على Behance</a></p>
+  </section>
+
+  <!-- من أنا -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="about__inner">
+      <h2 class="section__title" id="about-title">من أنا</h2>
+      <p class="about__text">سعود ديزاينر، مصمم بخبرة أربع سنوات في التصميم الجرافيكي. أطمح إلى ترك بصمة مميزة في كل مشروع أصممه، وأن يقدّم للمجتمع قيمة وفائدة في السنوات القادمة.</p>
+      <dl class="facts">
+        <div><dt>سنوات خبرة</dt><dd><span data-count="4">4</span>+</dd></div>
+        <div><dt>عملاً منجزاً</dt><dd><span data-count="10">10</span>+</dd></div>
+        <div><dt>مهارة متقنة</dt><dd><span data-count="20">20</span>+</dd></div>
+      </dl>
+
+      <h3 class="tools__title">أدواتي</h3>
+      <ul class="tools" lang="en" dir="ltr">
+        <li><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-ps"/></svg>Photoshop</li>
+        <li><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-ai"/></svg>Illustrator</li>
+        <li><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-id"/></svg>InDesign</li>
+        <li><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-fg"/></svg>Figma</li>
+        <li><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-html"/></svg>HTML</li>
+        <li><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-css"/></svg>CSS</li>
+        <li><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-js"/></svg>JavaScript</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- لماذا سعود -->
+  <section class="why" id="why" aria-labelledby="why-title">
+    <div class="why__inner">
+      <h2 class="section__title" id="why-title">لماذا سعود ديزاينر؟</h2>
+      <ul class="why__list">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.5-2.8A8 8 0 1 1 21 12z"/><path d="M9 12h.01M13 12h.01M17 12h.01"/></svg>سهولة التواصل</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2-5.6-3-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg>جودة عالية في العمل</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>قيمة للمشروع</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- تواصل -->
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="contact__intro">
+      <h2 class="section__title" id="contact-title">تواصل معي</h2>
+      <p>أخبرني عن مشروعك أو فرصة العمل، وسأتواصل معك.</p>
+      <p><a class="link" href="https://www.behance.net/167961d8" target="_blank" rel="noopener">أو راسلني على Behance</a></p>
+    </div>
+
+    <form class="form" id="contactForm" novalidate>
+      <div class="field">
+        <label for="name">الاسم</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+        <small class="field__error" id="name-error"></small>
+      </div>
+
+      <div class="field">
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email" name="email" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com" required aria-describedby="email-hint email-error">
+        <small class="field__hint" id="email-hint">سأرد عليك على هذا البريد.</small>
+        <small class="field__error" id="email-error"></small>
+      </div>
+
+      <div class="field">
+        <label for="message">الرسالة</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <small class="field__error" id="message-error"></small>
+      </div>
+
+      <button class="btn btn--red" type="submit">إرسال</button>
+      <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <h2>سعود ديزاينر</h2>
+      <p>أطمح إلى ترك بصمة متطورة على المشاريع المبتكرة.</p>
+    </div>
+    <nav aria-label="روابط سريعة">
+      <h2>روابط سريعة</h2>
+      <ul>
+        <li><a href="#top">الرئيسية</a></li>
+        <li><a href="#works">الأعمال</a></li>
+        <li><a href="#contact">للتواصل</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>حسابات</h2>
+      <ul class="social">
+        <li><a href="https://www.behance.net/167961d8" target="_blank" rel="noopener" aria-label="Behance">
+          <!-- شعار Behance الرسمي (Bē) كما يظهر في موقعهم -->
+          <svg viewBox="0 0 24.247 15.985" aria-hidden="true">
+            <path d="M7.017,0A8.12,8.12,0,0,1,8.965.2,4.348,4.348,0,0,1,10.47.844a2.97,2.97,0,0,1,.967,1.194,4.51,4.51,0,0,1,.345,1.849,3.548,3.548,0,0,1-.511,1.98,3.76,3.76,0,0,1-1.519,1.3A3.627,3.627,0,0,1,11.8,8.619a4.516,4.516,0,0,1,.677,2.519,4.652,4.652,0,0,1-.428,2.053,4,4,0,0,1-1.174,1.427,5.18,5.18,0,0,1-1.7.815,7.238,7.238,0,0,1-1.948.262H0V0ZM6.6,6.348a2.275,2.275,0,0,0,1.437-.437,1.709,1.709,0,0,0,.566-1.427,1.928,1.928,0,0,0-.18-.9,1.306,1.306,0,0,0-.5-.539,1.875,1.875,0,0,0-.718-.277,4.038,4.038,0,0,0-.843-.073H3.274V6.362H6.6Zm.18,6.682a3.847,3.847,0,0,0,.925-.1,2.22,2.22,0,0,0,.774-.335,1.663,1.663,0,0,0,.539-.626,2.218,2.218,0,0,0,.193-1.019,2.1,2.1,0,0,0-.649-1.732,2.639,2.639,0,0,0-1.713-.51H3.274V13.03Z"/>
+            <path transform="translate(-83.86 -23.496)" d="M101,36.468a2.585,2.585,0,0,0,1.92.684,2.528,2.528,0,0,0,1.547-.48,1.978,1.978,0,0,0,.787-1h2.611a5.142,5.142,0,0,1-1.92,2.926,5.339,5.339,0,0,1-3.122.888,5.9,5.9,0,0,1-2.307-.437,4.927,4.927,0,0,1-1.74-1.223,5.705,5.705,0,0,1-1.091-1.893,7.123,7.123,0,0,1-.387-2.417,6.989,6.989,0,0,1,.4-2.373,5.354,5.354,0,0,1,5.139-3.64,4.921,4.921,0,0,1,2.4.568,5.038,5.038,0,0,1,1.685,1.5,6.262,6.262,0,0,1,.953,2.155,8.491,8.491,0,0,1,.207,2.533h-7.777A3.094,3.094,0,0,0,101,36.468Zm3.412-5.969a2.154,2.154,0,0,0-1.671-.626,2.36,2.36,0,0,0-1.174.262,2.514,2.514,0,0,0-.746.626,2.409,2.409,0,0,0-.4.8,3.316,3.316,0,0,0-.138.742H105.1A3.267,3.267,0,0,0,104.414,30.5Z"/>
+            <rect x="15.802" y="1.048" width="6.036" height="1.543"/>
+          </svg></a></li>
+        <li hidden data-social="telegram"><a href="#" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 3z"/><path d="m9 13 12-9"/></svg></a></li>
+        <li hidden data-social="x"><a href="#" target="_blank" rel="noopener" aria-label="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></a></li>
+        <li hidden data-social="instagram"><a href="#" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a></li>
+      </ul>
+    </div>
   </div>
-  
-  <h1 class="project2">Achievement</h1>
-   <div class="line2"></div>
-  <div class="national-stats">
-            <div class="national-stat stat-blue">
-              <strong class="number">20+</strong>
-              <span>اتقان مهارة مختلفة</span>
-            </div>
-            <div class="national-stat stat-pink">
-              <strong class="number">10+</strong>
-              <span>أكثر من اعمال</span>
-            </div>
-            <div class="national-stat stat-purple">
-              <strong class="number">3+</strong>
-              <span>خبرة سنوات</span>
-            </div>
-          </div>
-
-          <h1 class="project2">Projects</h1>
-   <div class="line2"></div>
-
-<section class="projects">
-            
-
-
-            <!-- ================= مشروع التخرج  ================= -->
-
-            <article class="project-card">
-
-                <img src="دليل مشروع التخرج.jpg" alt="..." class="project-image">
-
-                <div class="project-content">
-
-                    <span class="category">Graduation Project</span>
-
-                    <h3 class="word">دليل مشروع التخرج</h3>
-
-                    <p class="location">
-                        🖋 عن المشروع
-                    </p>
-
-
-                    
-
-                        <p class="info">
-                             مشروع التخرج التصميم الجرافيكي فكرة المشروع تصميم الخرائط بطابع عصري يستطيع اي شخص استعمالها سواء كانت في المشاريع او شرح المحاضرات او اخذها كلوحة تذكارية
-                        </p>
-                        </p>
-
-                        <button class="btn btn-primary">معاينة المشروع<a href="#" alt="مشروع التخرج"></a></button>
-                
-
-            </article>
-
-
-            <!-- =================  توالي  ================= -->
-            <article class="project-card">
-
-                <img src="Group 303.png" alt="..." class="project-image">
-
-                <div class="project-content">
-
-                    <span class="category">UI / UX Project</span>
-
-                    <h3 class="word">مشروع توالي</h3>
-
-                    <p class="location">
-                        🖋  عن المشروع
-                    </p>
-
-                        <p class="info">
-                          قصة المشروع عن محفظة تقسيط اسمها توالي ومعناها
-( تتابع او تعاقب )
-
- شعار توالي :
-
-" نغير مفهوم التقسيط الى مفهوم أبسط مما تتخيله "فكرتها انها تقسط لك المبلغ على دفعات مثل تابي وتمارا ولكن مع مزايا جوهرية جديدة                         </p>
-                        <button class="btn btn-primary">معاينة المشروع</button>
-                        
-            </article>
-
-        </section>
-        <div class="container2">
-            <img src="Artboard 10 copy 15@4x.png" alt="SaudS" class="img-2">
-            <h1> Why SaudS designer ?</h1>
-            <div class="line2"></div>
-            
-            <div class="national-stats">
-            <div class="national-stat stat-blue">
-              <strong class="number">سهولة التواصل</strong>
-             
-            </div>
-            <div class="national-stat stat-pink">
-              <strong class="number">جودة عالية في العمل</strong>
-              
-            </div>
-            <div class="national-stat stat-purple">
-              <strong class="number">قيمة للمشروع</strong>
-              
-            </div>
-          </div>
-        </div>
-
-    </main>
-
-    </main>
-    <form method="get">
-       <h1 class="project2">Contact Us</h1>
-   <div class="line2"></div>
-   <div class="form1">
-   <label>Email:</label><br />
-   <input name="email" type="email" placeholder="someone@example.com" required><br><br>
-   <label>Password:</label><br />
-   <input name="password" type="password" placeholder="Type your password" required><br><br>
-   <label>Upload Photo:</label><br />
-   <input name="upload" type="file"><br><br>
-   <label>Message:</label><br />
-   <textarea name="message" placeholder="Write something..." rows="4" cols="50"></textarea><br><br>
-   <button class="btn btn-sec">Sign Up</button>
-   </form>
-   </div>
-</article>
-
-
-<footer class="bg-dark text-white pt-5 pb-3 container">
-<div class="container">
-<div class="row">
-<div class="col-md-4 mb-4">
-<h5 class="fw-bold mb-3">حول سعود ديزاينر</h5>
-<p>طموحي هو ان اضع بصمة متطورة على المشاريع المبتكرة </p>
-</div>
-<div class="col-md-4 mb-4">
-<h5 class="fw-bold mb-3">روابط سريعة</h5>
-<ul class="list-unstyled">
-<li><a href="#" class="text-white text-decoration-none">الصفحة الرئيسية</a></li>
-<li><a href="#" class="text-white text-decoration-none">الانجازات</a></li>
-<li><a href="#" class="text-white text-decoration-none">للتواصل</a></li>
-</ul>
-</div>
-<div class="col-md-4 mb-4">
-<h5 class="fw-bold mb-3">تابعنا</h5>
-<!-- ايقونات التواصل الاجتماعي-->
-<a href="#" class="text-white me-2"><i class="fab fa-telegram"></i></a>
-<a href="#" class="text-white me-2"><i class="fab fa-x">
-<link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-  integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-  crossorigin="anonymous"
-  referrerpolicy="no-referrer"
-/>
-
-<!-- Optional: Font Awesome JS -->
-<script
-  src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"
-  integrity="sha512-0X0pG62hJNN3vP6fQtbDNRsTA70vsK1tnE+bBZ5qTqL0U8nyJlcQFV3ayhtq/Y5cHIzoHmr18bODsPwhj/KgkQ=="
-  crossorigin="anonymous"
-  referrerpolicy="no-referrer"
-></script>
-</i></a>
-<a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
-</div>
-</div>
-<hr>
-<div class="text-center py-2">
-<p class="mb-0"></p>
-</span> &copy;</span> <span>جميع الحقوق محفوظة لـ سعود ديزاينر <span id="date">
-</div>
-</div>
+  <p class="footer__copy">جميع الحقوق محفوظة لـ سعود ديزاينر © <span id="date"></span></p>
 </footer>
-</body>
+
 <script src="main.js"></script>
+</body>
 </html>
