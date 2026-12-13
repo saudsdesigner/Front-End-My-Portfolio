@@ -5,8 +5,9 @@ const CONTACT_EMAIL = "";
 
 // روابط حساباتك. الأيقونة تظهر فقط إذا كتبت رابطها
 const SOCIAL_LINKS = {
-  telegram: "",
-  x: "",
+  linkedin: "https://www.linkedin.com/in/saud-surur",
+  x: "https://x.com/SaudS_designer",
+  telegram: "https://t.me/Sauds_designer",
   instagram: "",
 };
 

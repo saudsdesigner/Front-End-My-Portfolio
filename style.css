@@ -341,20 +341,26 @@ body::before {
 
 /* ========== التذييل ========== */
 .footer { background: linear-gradient(110deg, var(--blue), #8b1f8f 45%, var(--red)); color: #fff; padding: 4rem 0 2rem; border-radius: 40px 40px 0 0; }
-.footer__grid { width: var(--page); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; }
+.footer__grid { width: var(--page); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr auto; gap: 3rem; }
 .footer h2 { font: 800 1.125rem var(--font-title); margin-bottom: 1rem; }
 .footer a { text-decoration: none; }
 .footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .footer a:hover { text-decoration: underline; }
 
-.social { display: flex; gap: 1rem; }
-.social a { display: grid; place-items: center; width: 48px; height: 48px; background: rgb(255 255 255 / 0.18); border-radius: 50%; transition: background var(--speed); }
+.social { display: flex; flex-wrap: wrap; gap: 1rem; }
+.social a { display: grid; place-items: center; width: 48px; height: 48px; background: rgb(255 255 255 / 0.18); border-radius: 50%; transition: background var(--speed), translate var(--speed); }
 .social a:hover { background: rgb(255 255 255 / 0.35); }
 .social svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Behance بألوانه الرسمية: أزرق على أبيض */
-.social a[aria-label="Behance"] { background: #fff; }
-.social a[aria-label="Behance"] svg { width: 28px; height: auto; fill: #0057ff; stroke: none; }
+/* الشعارات الرسمية: بلون كل منصة على دائرة بيضاء */
+.social .brand { background: #fff; }
+.social .brand svg { width: 22px; height: 22px; fill: var(--color); stroke: none; }
+.social .brand:hover { background: #fff; translate: 0 -4px; }
+.brand--behance { --color: #0057ff; }
+.social .brand--behance svg { width: 28px; height: auto; }
+.brand--linkedin { --color: #0a66c2; }
+.brand--x { --color: #000; }
+.social .brand--telegram svg { width: 48px; height: 48px; }
 
 .footer__copy { width: var(--page); margin: 3rem auto 0; padding-top: 1.5rem; border-top: 1px solid #fff4; text-align: center; font-size: 0.95rem; }
 
