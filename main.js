@@ -8,6 +8,7 @@ const SOCIAL_LINKS = {
   linkedin: "https://www.linkedin.com/in/saud-surur",
   x: "https://x.com/SaudS_designer",
   telegram: "https://t.me/Sauds_designer",
+  github: "https://github.com/saudsdesigner",
   instagram: "",
 };
 

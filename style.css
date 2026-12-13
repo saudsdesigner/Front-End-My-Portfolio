@@ -347,7 +347,7 @@ body::before {
 .footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .footer a:hover { text-decoration: underline; }
 
-.social { display: flex; flex-wrap: wrap; gap: 1rem; }
+.social { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .social a { display: grid; place-items: center; width: 48px; height: 48px; background: rgb(255 255 255 / 0.18); border-radius: 50%; transition: background var(--speed), translate var(--speed); }
 .social a:hover { background: rgb(255 255 255 / 0.35); }
 .social svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -360,6 +360,8 @@ body::before {
 .social .brand--behance svg { width: 28px; height: auto; }
 .brand--linkedin { --color: #0a66c2; }
 .brand--x { --color: #000; }
+.brand--github { --color: #1f2328; }
+.social .brand--github svg { width: 26px; height: 26px; }
 .social .brand--telegram svg { width: 48px; height: 48px; }
 
 .footer__copy { width: var(--page); margin: 3rem auto 0; padding-top: 1.5rem; border-top: 1px solid #fff4; text-align: center; font-size: 0.95rem; }
