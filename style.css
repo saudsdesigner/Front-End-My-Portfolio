@@ -412,3 +412,22 @@ body::before {
   .hero::before, .hero::after { animation: none; }
   .js .reveal { opacity: 1; translate: none; }
 }
+
+/* معرض بيكسلورم يعرض الموقع داخل إطار طويل جدًا، فنثبّت المقاسات المربوطة بارتفاع الشاشة.
+   الشرط ما يتحقق إلا داخل ذاك الإطار، فما يتأثر أي زائر لموقعك. */
+@media (max-aspect-ratio: 3/10) {
+  .hero { min-height: 740px; }
+  .hero::before { width: 590px; bottom: -280px; left: -180px; }
+  .hero::after  { width: 590px; top: -256px; right: -205px; }
+  .hero h1 { font-size: clamp(3.5rem, 11vw, 9.5rem); }
+  .ring { --card: clamp(180px, 22vw, 272px); }
+  @keyframes drift { to { translate: 154px -77px; scale: 1.25; } }
+}
+@media (max-aspect-ratio: 3/10) and (max-width: 900px) {
+  .hero { min-height: 1033px; }
+}
+@media (max-aspect-ratio: 3/10) and (max-width: 600px) {
+  .hero { min-height: 784px; }
+  .hero::before { width: 388px; bottom: -186px; left: -118px; }
+  .hero::after  { width: 388px; top: -169px; right: -135px; }
+}
